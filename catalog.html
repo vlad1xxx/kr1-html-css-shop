@@ -6,6 +6,8 @@
   <meta name="description" content="Каталог товаров учебного интернет-магазина.">
   <title>Каталог товаров — Учебный интернет-магазин</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/main.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -15,7 +17,7 @@
       <nav class="site-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
           <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
-          <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="catalog.html">Каталог</a></li>
+          <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="catalog.html" aria-current="page">Каталог</a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="order.html">Заявка</a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="index.html#advantages">Преимущества</a></li>
@@ -28,7 +30,7 @@
   <main>
     <nav class="breadcrumbs" aria-label="Хлебные крошки">
       <a href="index.html">Главная</a>
-      <span>Каталог</span>
+      <span aria-current="page">Каталог</span>
     </nav>
 
     <section class="section">
@@ -83,25 +85,82 @@
         <div class="products-grid">
           <article class="product-card">
             <span class="product-card__badge">Хит</span>
-            <h3 class="product-card__title"><a href="product.html">Товар 1</a></h3>
-            <p class="product-card__description">Краткое описание учебного товара.</p>
-            <p class="product-card__price">Цена: 1000 руб.</p>
-            <a class="button product-card__button" href="product.html">Подробнее</a>
+            <picture>
+              <source
+                type="image/webp"
+                srcset="images/product-1-480.webp 480w, images/product-1-640.webp 640w, images/product-1-960.webp 960w"
+                sizes="(min-width: 1280px) 260px, (min-width: 1024px) 340px, (min-width: 640px) 50vw, 100vw"
+              >
+              <img
+                class="product-card__image"
+                src="images/product-1-640.jpg"
+                srcset="images/product-1-480.jpg 480w, images/product-1-640.jpg 640w, images/product-1-960.jpg 960w"
+                sizes="(min-width: 1280px) 260px, (min-width: 1024px) 340px, (min-width: 640px) 50vw, 100vw"
+                width="640"
+                height="480"
+                loading="lazy"
+                alt="Накладные наушники синего цвета"
+              >
+            </picture>
+            <h3 class="product-card__title"><a href="product.html">Наушники SoundLine</a></h3>
+            <p class="product-card__description">Накладные беспроводные наушники для музыки и звонков.</p>
+            <p class="product-card__price">Цена: 4&nbsp;990 руб.</p>
+            <a class="button product-card__button" href="product.html">
+              Подробнее<span class="visually-hidden"> о товаре «Наушники SoundLine»</span>
+            </a>
           </article>
 
           <article class="product-card product-card--sale">
             <span class="product-card__badge">Скидка</span>
-            <h3 class="product-card__title"><a href="product.html">Товар 2</a></h3>
-            <p class="product-card__description">Краткое описание учебного товара.</p>
-            <p class="product-card__price">Цена: 1500 руб.</p>
-            <a class="button product-card__button" href="product.html">Подробнее</a>
+            <picture>
+              <source
+                type="image/webp"
+                srcset="images/product-2-480.webp 480w, images/product-2-640.webp 640w, images/product-2-960.webp 960w"
+                sizes="(min-width: 1280px) 260px, (min-width: 1024px) 340px, (min-width: 640px) 50vw, 100vw"
+              >
+              <img
+                class="product-card__image"
+                src="images/product-2-640.jpg"
+                srcset="images/product-2-480.jpg 480w, images/product-2-640.jpg 640w, images/product-2-960.jpg 960w"
+                sizes="(min-width: 1280px) 260px, (min-width: 1024px) 340px, (min-width: 640px) 50vw, 100vw"
+                width="640"
+                height="480"
+                loading="lazy"
+                alt="Смарт-часы с белым циферблатом и красным ремешком"
+              >
+            </picture>
+            <h3 class="product-card__title"><a href="product.html">Смарт-часы TimeFit</a></h3>
+            <p class="product-card__description">Смарт-часы с шагомером и уведомлениями. Скидка 10%.</p>
+            <p class="product-card__price">Цена: 8&nbsp;091 руб.</p>
+            <a class="button product-card__button" href="product.html">
+              Подробнее<span class="visually-hidden"> о товаре «Смарт-часы TimeFit»</span>
+            </a>
           </article>
 
           <article class="product-card">
-            <h3 class="product-card__title"><a href="product.html">Товар 3</a></h3>
-            <p class="product-card__description">Краткое описание учебного товара.</p>
-            <p class="product-card__price">Цена: 2000 руб.</p>
-            <a class="button product-card__button" href="product.html">Подробнее</a>
+            <picture>
+              <source
+                type="image/webp"
+                srcset="images/product-3-480.webp 480w, images/product-3-640.webp 640w, images/product-3-960.webp 960w"
+                sizes="(min-width: 1280px) 260px, (min-width: 1024px) 340px, (min-width: 640px) 50vw, 100vw"
+              >
+              <img
+                class="product-card__image"
+                src="images/product-3-640.jpg"
+                srcset="images/product-3-480.jpg 480w, images/product-3-640.jpg 640w, images/product-3-960.jpg 960w"
+                sizes="(min-width: 1280px) 260px, (min-width: 1024px) 340px, (min-width: 640px) 50vw, 100vw"
+                width="640"
+                height="480"
+                loading="lazy"
+                alt="Городской рюкзак зелёного цвета"
+              >
+            </picture>
+            <h3 class="product-card__title"><a href="product.html">Рюкзак CityPack</a></h3>
+            <p class="product-card__description">Вместительный городской рюкзак для учёбы и прогулок.</p>
+            <p class="product-card__price">Цена: 3&nbsp;490 руб.</p>
+            <a class="button product-card__button" href="product.html">
+              Подробнее<span class="visually-hidden"> о товаре «Рюкзак CityPack»</span>
+            </a>
           </article>
         </div>
       </section>
