@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Учебный интернет-магазин: главная страница frontend-проекта.">
   <title>Учебный интернет-магазин</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;display=swap">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
   <script src="js/data.js" defer></script>
@@ -13,7 +16,10 @@
 <body>
   <header class="site-header">
     <div class="site-header__inner">
-      <a class="site-header__logo" href="index.html">Shop<span>Project</span></a>
+      <a class="site-header__logo" href="index.html">
+        <span class="site-header__logo-name">Shop<span>Project</span></span>
+        <span class="site-header__logo-tag">гаджеты и аксессуары</span>
+      </a>
 
       <nav class="site-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
@@ -31,31 +37,34 @@
   <main>
     <section class="hero">
       <div class="hero__content">
-        <p class="hero__eyebrow">Учебный проект · КР №4</p>
-        <h1 class="hero__title">Учебный интернет-магазин</h1>
+        <p class="hero__eyebrow">Новая коллекция 2026</p>
+        <h1 class="hero__title">
+          Вещи, с которыми
+          <em>удобно каждый день</em>
+        </h1>
         <p class="hero__text">
-          Наушники, смарт-часы и рюкзаки: каталог товаров, подробные карточки
-          и быстрая заявка прямо со страницы товара.
+          Наушники, смарт-часы и рюкзаки для учёбы, работы и прогулок.
+          Оформить заявку можно прямо из карточки товара.
         </p>
         <div class="hero__actions">
-          <a class="button button--light" href="#popular">Перейти к товарам</a>
-          <a class="button button--ghost" href="catalog.html">Весь каталог</a>
+          <a class="button" href="#popular">Выбрать товар</a>
+          <a class="button button--outline" href="catalog.html">Весь каталог</a>
         </div>
       </div>
 
-      <!-- Декоративный баннер: смысла не несёт, поэтому alt="" -->
+      <!-- Декоративная иллюстрация: смысла не несёт, поэтому alt="" -->
       <picture class="hero__picture">
-        <source media="(min-width: 1024px)" type="image/webp" srcset="images/hero-desktop.webp" width="1920" height="600">
-        <source media="(min-width: 1024px)" srcset="images/hero-desktop.jpg" width="1920" height="600">
-        <source media="(min-width: 640px)" type="image/webp" srcset="images/hero-tablet.webp" width="1200" height="500">
-        <source media="(min-width: 640px)" srcset="images/hero-tablet.jpg" width="1200" height="500">
+        <source media="(min-width: 1024px)" type="image/webp" srcset="images/hero-desktop.webp" width="1920" height="800">
+        <source media="(min-width: 1024px)" srcset="images/hero-desktop.jpg" width="1920" height="800">
+        <source media="(min-width: 640px)" type="image/webp" srcset="images/hero-tablet.webp" width="1220" height="610">
+        <source media="(min-width: 640px)" srcset="images/hero-tablet.jpg" width="1220" height="610">
         <source type="image/webp" srcset="images/hero-mobile.webp">
         <img class="hero__image" src="images/hero-mobile.jpg" alt="" width="720" height="480">
       </picture>
     </section>
 
     <section class="section" id="advantages">
-      <h2>Преимущества проекта</h2>
+      <h2>Почему <em>у нас удобно</em></h2>
 
       <ul class="advantages-list">
         <li class="advantage">
@@ -78,7 +87,8 @@
     </section>
 
     <section class="section" id="popular">
-      <h2>Популярные товары</h2>
+      <p class="section__meta"><strong>3</strong> товара · от <strong>3&nbsp;490</strong> до <strong>8&nbsp;091</strong>&nbsp;₽</p>
+      <h2>Популярные товары — <em>выбирайте своё</em></h2>
 
       <div class="products-grid">
         <article class="product-card">
@@ -97,12 +107,13 @@
               width="640"
               height="480"
               loading="lazy"
-              alt="Накладные наушники синего цвета"
+              alt="Накладные наушники тёмно-зелёного цвета"
             >
           </picture>
+          <p class="product-card__category">Аудио</p>
           <h3 class="product-card__title"><a href="product.html">Наушники SoundLine</a></h3>
           <p class="product-card__description">Накладные беспроводные наушники для музыки и звонков.</p>
-          <p class="product-card__price">Цена: 4&nbsp;990 руб.</p>
+          <p class="product-card__price"><span class="visually-hidden">Цена: </span>4&nbsp;990&nbsp;₽</p>
           <button class="button product-card__button" type="button" data-product="Наушники SoundLine">
             Заказать<span class="visually-hidden"> «Наушники SoundLine»</span>
           </button>
@@ -124,12 +135,13 @@
               width="640"
               height="480"
               loading="lazy"
-              alt="Смарт-часы с белым циферблатом и красным ремешком"
+              alt="Смарт-часы с белым циферблатом в золотом корпусе на коричневом ремешке"
             >
           </picture>
+          <p class="product-card__category">Гаджеты</p>
           <h3 class="product-card__title"><a href="product.html">Смарт-часы TimeFit</a></h3>
           <p class="product-card__description">Смарт-часы с шагомером и уведомлениями. Скидка 10%.</p>
-          <p class="product-card__price">Цена: 8&nbsp;091 руб.</p>
+          <p class="product-card__price"><span class="visually-hidden">Цена со скидкой: </span>8&nbsp;091&nbsp;₽ <s class="product-card__old-price"><span class="visually-hidden">Старая цена: </span>8&nbsp;990&nbsp;₽</s></p>
           <button class="button product-card__button" type="button" data-product="Смарт-часы TimeFit">
             Заказать<span class="visually-hidden"> «Смарт-часы TimeFit»</span>
           </button>
@@ -150,12 +162,13 @@
               width="640"
               height="480"
               loading="lazy"
-              alt="Городской рюкзак зелёного цвета"
+              alt="Городской рюкзак тёмно-зелёного цвета"
             >
           </picture>
+          <p class="product-card__category">Аксессуары</p>
           <h3 class="product-card__title"><a href="product.html">Рюкзак CityPack</a></h3>
           <p class="product-card__description">Вместительный городской рюкзак для учёбы и прогулок.</p>
-          <p class="product-card__price">Цена: 3&nbsp;490 руб.</p>
+          <p class="product-card__price"><span class="visually-hidden">Цена: </span>3&nbsp;490&nbsp;₽</p>
           <button class="button product-card__button" type="button" data-product="Рюкзак CityPack">
             Заказать<span class="visually-hidden"> «Рюкзак CityPack»</span>
           </button>
@@ -177,6 +190,7 @@
   <footer class="site-footer" id="contacts">
     <div class="site-footer__inner">
       <p class="site-footer__logo">Shop<span>Project</span></p>
+      <p class="site-footer__tag">Учебный интернет-магазин гаджетов и аксессуаров</p>
       <p>&copy; 2026 Учебный проект. Все права защищены.</p>
       <p>Дисциплина: Фронтенд и бэкенд разработка</p>
     </div>

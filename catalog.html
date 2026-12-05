@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Каталог товаров учебного интернет-магазина.">
   <title>Каталог товаров — Учебный интернет-магазин</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;display=swap">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
   <script src="js/data.js" defer></script>
@@ -13,7 +16,10 @@
 <body>
   <header class="site-header">
     <div class="site-header__inner">
-      <a class="site-header__logo" href="index.html">Shop<span>Project</span></a>
+      <a class="site-header__logo" href="index.html">
+        <span class="site-header__logo-name">Shop<span>Project</span></span>
+        <span class="site-header__logo-tag">гаджеты и аксессуары</span>
+      </a>
 
       <nav class="site-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
@@ -100,12 +106,13 @@
                 width="640"
                 height="480"
                 loading="lazy"
-                alt="Накладные наушники синего цвета"
+                alt="Накладные наушники тёмно-зелёного цвета"
               >
             </picture>
+            <p class="product-card__category">Аудио</p>
             <h3 class="product-card__title"><a href="product.html">Наушники SoundLine</a></h3>
             <p class="product-card__description">Накладные беспроводные наушники для музыки и звонков.</p>
-            <p class="product-card__price">Цена: 4&nbsp;990 руб.</p>
+            <p class="product-card__price"><span class="visually-hidden">Цена: </span>4&nbsp;990&nbsp;₽</p>
             <a class="button product-card__button" href="product.html">
               Подробнее<span class="visually-hidden"> о товаре «Наушники SoundLine»</span>
             </a>
@@ -127,12 +134,13 @@
                 width="640"
                 height="480"
                 loading="lazy"
-                alt="Смарт-часы с белым циферблатом и красным ремешком"
+                alt="Смарт-часы с белым циферблатом в золотом корпусе на коричневом ремешке"
               >
             </picture>
+            <p class="product-card__category">Гаджеты</p>
             <h3 class="product-card__title"><a href="product.html">Смарт-часы TimeFit</a></h3>
             <p class="product-card__description">Смарт-часы с шагомером и уведомлениями. Скидка 10%.</p>
-            <p class="product-card__price">Цена: 8&nbsp;091 руб.</p>
+            <p class="product-card__price"><span class="visually-hidden">Цена со скидкой: </span>8&nbsp;091&nbsp;₽ <s class="product-card__old-price"><span class="visually-hidden">Старая цена: </span>8&nbsp;990&nbsp;₽</s></p>
             <a class="button product-card__button" href="product.html">
               Подробнее<span class="visually-hidden"> о товаре «Смарт-часы TimeFit»</span>
             </a>
@@ -153,12 +161,13 @@
                 width="640"
                 height="480"
                 loading="lazy"
-                alt="Городской рюкзак зелёного цвета"
+                alt="Городской рюкзак тёмно-зелёного цвета"
               >
             </picture>
+            <p class="product-card__category">Аксессуары</p>
             <h3 class="product-card__title"><a href="product.html">Рюкзак CityPack</a></h3>
             <p class="product-card__description">Вместительный городской рюкзак для учёбы и прогулок.</p>
-            <p class="product-card__price">Цена: 3&nbsp;490 руб.</p>
+            <p class="product-card__price"><span class="visually-hidden">Цена: </span>3&nbsp;490&nbsp;₽</p>
             <a class="button product-card__button" href="product.html">
               Подробнее<span class="visually-hidden"> о товаре «Рюкзак CityPack»</span>
             </a>
@@ -171,6 +180,7 @@
   <footer class="site-footer">
     <div class="site-footer__inner">
       <p class="site-footer__logo">Shop<span>Project</span></p>
+      <p class="site-footer__tag">Учебный интернет-магазин гаджетов и аксессуаров</p>
       <p>&copy; 2026 Учебный проект. Все права защищены.</p>
       <p>Дисциплина: Фронтенд и бэкенд разработка</p>
     </div>
