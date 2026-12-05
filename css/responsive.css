@@ -12,7 +12,8 @@
 
 /* ---------- 640px ---------- */
 @media (min-width: 640px) {
-  .products-grid {
+  .products-grid,
+  .advantages-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -25,40 +26,54 @@
 
 /* ---------- 768px ---------- */
 @media (min-width: 768px) {
-  header,
-  main,
-  footer {
-    padding-right: var(--space-lg);
-    padding-left: var(--space-lg);
+  :root {
+    --main-pad: 24px;
   }
 
-  /* Шапка: логотип слева, навигация справа */
+  /* Шапка — одна строка-капсула, «прилипает» к верху экрана */
+  .site-header {
+    position: sticky;
+    top: 0;
+    padding: 12px;
+  }
+
   .site-header__inner {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: var(--space-md);
+    gap: var(--space-lg);
+    padding: 10px 12px 10px 24px;
+    border-radius: var(--radius-pill);
+  }
+
+  .site-header__logo {
+    flex-shrink: 0;
+  }
+
+  /* Меню занимает оставшееся место; если не помещается — прокручивается внутри шапки */
+  .site-nav {
+    min-width: 0;
   }
 
   .site-nav__list {
-    justify-content: flex-end;
-    margin-top: 0;
-    gap: var(--space-sm);
+    margin: 0;
+    padding: 0;
   }
 
-  .hero {
-    padding: var(--space-xl) var(--space-lg);
+  /* Якорные ссылки не прячут заголовок секции под sticky-шапкой */
+  [id] {
+    scroll-margin-top: 110px;
   }
 
   /* Страница товара: изображение слева, описание справа */
   .product-detail {
-    grid-template-columns: 360px 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2xl);
   }
 
   /* Форма на отдельной странице: две колонки для коротких полей */
   .order-page {
-    padding: var(--space-lg);
+    padding: var(--space-xl);
   }
 
   .order-page .order-form {
@@ -73,9 +88,17 @@
     grid-column: 1 / -1;
   }
 
+  .contacts-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   /* На планшете таблица помещается целиком */
   .specs-table {
     min-width: 0;
+  }
+
+  .aside-info {
+    padding: var(--space-2xl);
   }
 
   .cta-fixed {
@@ -86,26 +109,126 @@
 
 /* ---------- 1024px ---------- */
 @media (min-width: 1024px) {
+  :root {
+    /* высота sticky-шапки: на неё hero «заезжает» под шапку */
+    --header-h: 88px;
+  }
+
+  /*
+    Hero на всю ширину экрана: иллюстрация — фоном,
+    слева зелёное затемнение, поверх него белый текст.
+    Блок поднимается под полупрозрачную шапку.
+  */
+  .hero {
+    display: flex;
+    align-items: center;
+    min-height: min(88vh, 780px);
+    margin-top: calc(-1 * (var(--header-h) + var(--space-md)));
+    margin-bottom: var(--space-3xl);
+    overflow: hidden;
+    color: var(--color-white);
+    /* запасной фон, если иллюстрация не загрузилась: текст остаётся контрастным */
+    background-color: var(--color-footer-bg);
+  }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+      90deg,
+      rgba(23, 58, 44, 0.96) 0%,
+      rgba(23, 58, 44, 0.86) 32%,
+      rgba(23, 58, 44, 0.35) 55%,
+      rgba(23, 58, 44, 0) 72%
+    );
+  }
+
+  .hero__content {
+    width: 100%;
+    /* левый край текста совпадает с краем контейнера страницы */
+    padding: calc(var(--header-h) + var(--space-2xl)) var(--main-pad) var(--space-2xl)
+      max(var(--main-pad), calc((100% - var(--container-width)) / 2));
+  }
+
+  .hero__title {
+    max-width: 10em;
+  }
+
+  .hero__text {
+    max-width: 30em;
+    color: #e4ebe5;
+  }
+
+  .hero__picture {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .hero__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right center;
+  }
+
+  /* Кнопки на тёмном фоне: светлая «пилюля» и белый контур */
+  .hero .button {
+    color: var(--color-primary);
+    background-color: var(--color-bg);
+  }
+
+  .hero .button:hover {
+    background-color: var(--color-white);
+  }
+
+  .hero .button--outline {
+    color: var(--color-white);
+    background-color: transparent;
+    box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.75);
+  }
+
+  .hero .button--outline:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    box-shadow: inset 0 0 0 1.5px var(--color-white);
+  }
+
+  .hero .button:focus-visible {
+    outline-color: var(--color-white);
+  }
+
   .products-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  /* Каталог: боковой фильтр слева и sticky-позиционирование */
-  .catalog-layout {
-    grid-template-columns: 260px minmax(0, 1fr);
-    grid-template-areas: "filters products";
-    align-items: start;
+  .advantages-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
+  /* Каталог: боковой фильтр слева и sticky-позиционирование */
+  .catalog-layout {
+    grid-template-columns: 280px minmax(0, 1fr);
+    grid-template-areas: "filters products";
+    align-items: start;
+    gap: var(--space-2xl);
+  }
+
+  /* top учитывает высоту sticky-шапки */
   .catalog-filters {
     position: sticky;
-    top: var(--space-lg);
+    top: 110px;
     z-index: 2;
   }
 
   /* Сетка в каталоге уже, чем на главной: 2 колонки рядом с фильтром */
   .catalog-products .products-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .site-footer {
+    padding-top: var(--space-3xl);
   }
 }
 
