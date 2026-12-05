@@ -12,7 +12,8 @@
 
 /* ---------- 640px ---------- */
 @media (min-width: 640px) {
-  .products-grid {
+  .products-grid,
+  .advantages-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -48,7 +49,15 @@
   }
 
   .hero {
-    padding: var(--space-xl) var(--space-lg);
+    padding: var(--space-2xl) var(--space-2xl) var(--space-xl);
+  }
+
+  .contacts-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .product-detail {
+    padding: var(--space-lg);
   }
 
   /* Страница товара: изображение слева, описание справа */
@@ -58,7 +67,7 @@
 
   /* Форма на отдельной странице: две колонки для коротких полей */
   .order-page {
-    padding: var(--space-lg);
+    padding: var(--space-xl);
   }
 
   .order-page .order-form {
@@ -86,8 +95,67 @@
 
 /* ---------- 1024px ---------- */
 @media (min-width: 1024px) {
+  /*
+    Шапка «прилипает» к верху экрана. Закрепляем только с 1024px,
+    где меню помещается в одну строку: на телефоне и планшете
+    высокая шапка занимала бы слишком много места.
+  */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    background-color: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+  }
+
+  /* Якорные ссылки не прячут заголовок секции под sticky-шапкой */
+  [id] {
+    scroll-margin-top: 96px;
+  }
+
   .products-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .advantages-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  /* В узкой плитке иконка над текстом */
+  .advantage {
+    padding: 72px var(--space-lg) var(--space-lg);
+  }
+
+  /*
+    Hero: баннер становится фоном, текст — слева поверх него.
+    Только с 1024px: на планшете текст переносится в много строк,
+    блок становится высоким и корзина на баннере налезала бы на текст.
+  */
+  .hero {
+    display: flex;
+    align-items: center;
+    min-height: 420px;
+    padding: 56px;
+  }
+
+  .hero__content {
+    max-width: 50%;
+  }
+
+  .hero__picture {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+  }
+
+  .hero__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right center;
+    border-radius: 0;
   }
 
   /* Каталог: боковой фильтр слева и sticky-позиционирование */
@@ -97,9 +165,10 @@
     align-items: start;
   }
 
+  /* top учитывает высоту sticky-шапки */
   .catalog-filters {
     position: sticky;
-    top: var(--space-lg);
+    top: 96px;
     z-index: 2;
   }
 
